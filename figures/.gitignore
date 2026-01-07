@@ -1,0 +1,8 @@
+# Ignore all generated figures
+*.png
+*.jpg
+*.pdf
+*.svg
+
+# Except for documentation figures (if any)
+!**/docs/*.png

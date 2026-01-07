@@ -1,0 +1,9 @@
+# Ignore generated output files
+predictions.csv
+model_results.json
+data-sorted.csv
+*-fixed.csv
+
+# Keep the raw data files
+!consommation-clients-evenements-pointe.csv
+!historique-*.csv

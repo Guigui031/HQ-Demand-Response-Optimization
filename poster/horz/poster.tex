@@ -1,0 +1,320 @@
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+% Set custom size: 121.92cm x 91.44cm (approx 48x36 inches)
+\usepackage[orientation=landscape,size=custom,width=121.92,height=91.44,scale=1.4,debug]{beamerposter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage{tcolorbox} % For colored boxes
+\usepackage{graphicx} % For images
+\tcbuselibrary{skins}
+% ====================
+% Colors
+% ====================
+\definecolor{MilaMauve}{HTML}{662e7d}
+\definecolor{MilaWhite}{HTML}{FFFFFF}
+\definecolor{TextDark}{HTML}{333333}
+\definecolor{LightGray}{HTML}{F0F0F0}
+
+% ====================
+% Styling
+% ====================
+\setbeamercolor{background canvas}{bg=MilaWhite}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{headline}{bg=MilaMauve,fg=MilaWhite}
+\setbeamercolor{block title}{bg=LightGray,fg=black}
+\setbeamercolor{block body}{bg=white,fg=black}
+
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\normalsize}{\fontsize{42}{50}\selectfont}
+\normalsize
+
+\newcommand{\PosterHeading}[1]{\fontsize{77}{84}\selectfont\bfseries #1}
+\newcommand{\TakeawayFont}[1]{{\fontsize{78}{86}\selectfont\bfseries #1}}
+\newcommand{\SectionHeading}[1]{\fontsize{48}{54}\selectfont\bfseries #1}
+
+\tcbset{
+    posterbox/.style={
+        colback=white,
+        boxrule=0pt,
+        sharp corners,
+        enhanced,
+        left=0.6cm,
+        right=0.6cm,
+        top=0.4cm,
+        bottom=0.6cm
+    }
+}
+
+% Remove default navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Remove vertical spacing at the top of the document.
+% put this before \begin{document}
+\makeatletter
+\addtobeamertemplate{frame begin}{%
+  \vspace*{-\dimexpr\beamer@frametopskip\relax}%
+}{}
+\makeatother
+
+% ====================
+% Document
+% ====================
+\begin{document}
+
+\begin{frame}[t]
+
+    % --------------------------------------------------------
+    % TOP HORIZONTAL BLOCK: TITLE (15% HEIGHT)
+    % --------------------------------------------------------
+ \setbeamercolor{headline}{bg=MilaMauve,fg=MilaWhite}
+
+\begin{beamercolorbox}[wd=\paperwidth,ht=0.15\paperheight,dp=0ex,center,fg=milaWhite]{headline}
+        \begin{minipage}[c][0.15\paperheight]{1.0\textwidth}
+            \vspace*{-12cm} % same offset so both columns align
+            {\raggedright\TakeawayFont{Preventing Electricity Demand Rebound Around Peak Pricing Events, Applied To Hydro-Québec Hilo Smart Thermostats}}\\[0.8em]
+            {\PosterHeading{IFT6162: Reinforcement Learning and Optimal Control}}\\[0.4em]
+            {\Large Guillaume Genois \quad Simon Langlois}\\[0.2em]
+            {\large Université de Montréal \quad|\quad Mila – Quebec AI Institute}
+            
+            \vspace{-6cm}
+            \begin{flushright}
+            \colorbox{white}
+                {\setlength{\tabcolsep}{0.75cm}%
+                \begin{tabular}{ccc}
+                    \includegraphics[height=6cm]{../img/udem.pdf} &
+                    \includegraphics[height=6cm]{../img/mila_black.png}
+                \end{tabular}}
+            \end{flushright}
+        \end{minipage}%
+    \end{beamercolorbox}
+
+    \vspace{0.2cm}
+
+    % --------------------------------------------------------
+    % MAIN COLUMNS
+    % --------------------------------------------------------
+    \begin{columns}[t,totalwidth=\textwidth]
+
+        % ========================================================
+        % COLUMN 1: Summary (and Title info if needed)
+        % ========================================================
+        \begin{column}{0.30\paperwidth}
+            % Summary guidance block
+            \begin{tcolorbox}[posterbox]
+                {\SectionHeading{Demand Response Problem}}
+                \vspace{0.5em}
+                \begin{itemize}
+                    \item Hydro-Québec faces critical peak demand during winter cold snaps when heating loads surge               \item Must activate expensive peaking generation or purchase power at premium market prices
+                    \item Space heating represents 54\% of annual residential electricity consumption in Quebec
+                    \item Tarif Flex D creates dramatic price signals: 4.774¢/kWh (off-peak) → 45.088¢/kWh (peak events)
+                    \item Incentivizes all clients to reduce consumption during peak events, with 24h notice.
+                    % \item 25-33 demand response events annually (Dec. - Mar.)
+                    
+                    \vspace{0.5cm}
+                    \begin{center}
+                        {\large Median Energy Consumption (\% vs 13:00 PM baseline)}\\
+                        \includegraphics[width=1.0\linewidth, keepaspectratio]{img/Real_Energy_Pattern.png}
+                    \end{center}
+                    
+                \begin{center}
+                    {\large Median Indoor Temperature (°C vs 13:00 PM baseline)}\\
+                    \includegraphics[width=1.0\linewidth, keepaspectratio]{img/Real_Temp_Pattern.png}
+                \end{center}
+
+                    \item \textbf{Dataset}: Hydro-Québec "Rate Flex D" Residential Demand-Response Program.
+                    \item Hilo Smart Thermostat energy-reduction challenges during the winter season, 6-10 AM or 4-8 PM.
+                    \item Dataset records inside temperature, total energy consumption, augmented with local weather data.
+                    \item Aggregate time series data in 9 episodes: 3 substations across 3 winter seasons.
+                    \item \textbf{Goal}: Model thermal dynamics to minimize client cost, maximize comfort, and reduce HQ's peak demand.
+                \end{itemize}
+                \vspace{0.5cm}
+    
+            \end{tcolorbox}
+
+        \end{column}
+
+        % ========================================================
+        % COLUMN 2: Paper Figures
+        % ========================================================
+        \begin{column}{0.30\paperwidth}
+        
+            % Central visual element
+            \begin{tcolorbox}[posterbox]
+                \begin{center}
+                    {\large MPC Controller on typical challenge event}\\
+                    \includegraphics[width=1.0\linewidth, height=18cm]{img/Figure_Spikes_fit.png}
+                \end{center}
+
+            \end{tcolorbox}
+
+% Summary guidance block
+            \begin{tcolorbox}[posterbox]
+                {\SectionHeading{RC Model Inference}}
+                \vspace{0.5em}
+                \begin{itemize}
+                    \item Model dataset dynamics as a linear Resistance-Capacitance model, in 1 or 2 dimensions.
+                    \item 1D parameter estimation by isolating stationary periods, steady thermal decay, then adapt to 2D.
+                    \item 1D parameter estimation by approximating the dynamics ODE with finite differences. (Linear Regression)
+                    \item 1D or 2D parameter estimation by minimizing squared residuals of integrated temperatures, multiple-shooting on hidden state. (Gradient descent)
+                \end{itemize}
+
+                \vspace{0.4em}
+                
+                \textbf{Zone Temperature Dynamics}
+                    \small{
+                    \[
+                    C_{\text{zone}}\dot{T}_{\text{zone}}(t) = \frac{T_{\text{wall}}(t) - T_{\text{zone}}(t)}{R_{\text{zone,wall}}} + P_{\text{total}} + A_{\text{zone}} Q_{\text{solar}}(t)
+                    \]
+                    }
+                    
+                \vspace{0.4em}
+                    
+                \textbf{\normalsize{Wall Temperature Dynamics}}
+                    \small{
+                    \[
+                    C_{\text{wall}}\dot{T}_{\text{wall}}(t) = \frac{T_{\text{zone}}(t) - T_{\text{wall}}(t)}{R_{\text{zone,wall}}} + \frac{T_{\text{out}}(t) - T_{\text{wall}}(t)}{R_{\text{wall,out}}} + A_{\text{wall}} Q_{\text{solar}}(t)
+                    \]}
+
+                \vspace{0.4em}
+                    
+                \begin{center}
+                    {\large{Fitting R_{\text{zone}} \text{ where } \dot{T}_{\text{zone}} \approx 0 \text{ (in 1D)}}}\\
+                    \includegraphics[width=1.0\linewidth, keepaspectratio]{img/rc_attempt.png}
+                \end{center}
+
+            \end{tcolorbox}
+
+        \end{column}
+
+        % ========================================================
+        % COLUMN 3: Experiments, Details, Conclusions, Refs
+        % ========================================================
+        \begin{column}{0.30\paperwidth}
+
+            % Summary guidance block
+            \begin{tcolorbox}[posterbox]
+                {\SectionHeading{Client Simulation (MPC)}}
+                \vspace{0.5em}
+                \begin{itemize}
+                    \item 2D RC model for dynamics, with hidden thermal mass.
+                    \item Gaussian noise in the linear state evolution.
+                    \item Kalman Filter for online state estimation.
+                    \item Client preferences are assumed to be quadratic in comfort, linear in \$ utility cost.
+                    \item Energy consumption spikes before and after demand-reduction challenges, as seen in real dataset.
+                    \item Staggered price signals (Multi-CPP) across client population, smooths out the spikes while still reducing peak demand.
+                \end{itemize}
+
+                \vspace{0.4cm}
+                \textbf{Client objective function}
+                \small
+                \begin{equation*}
+                    J = \Delta t \cdot \sum_{k=0}^{H-1} \left[ \underbrace{w_c (T_{\text{in}}[k] - T_{\text{sp}})^2}_{\text{Comfort penalty}} + \underbrace{w_e \cdot P_{\text{heat}}[k] \cdot price[k] }_{\text{Energy cost}} \right]
+                    \end{equation*}
+                    
+                    \textbf{Weights:} $w_c = 1.0$ (utilon/°C²hour), $w_e = 30.0$ (utilon/\$)
+                    
+                    \textbf{Constraints:} $0 \leq P_{\text{heat}} \leq 10$ kW; 2R2C thermal dynamics
+
+            \end{tcolorbox}
+
+            % Summary guidance block
+            \begin{tcolorbox}[posterbox]
+                {\SectionHeading{Evaluation}}
+                \vspace{0.5em}
+                \begin{itemize}
+                    \item Our MPC controller reproduces characteristic behaviour from the dataset, even though we were unable to infer a specific RC model, or real client preferences (inverse RL).
+                    \item Utility rate schedule is a two-level optimization, on an unknown objective. It correlates to absolute level of grid-wide demand, and to extreme outside temperatures.
+                    \item Multi-CPP optimizes conservatively from an existing schedule, reducing aggregate peaks, with no extra disruption to individual clients.
+                    % \item No data to identify what causes peak events, so we assumed events are worse when temperature is lower. %(so no RL agent possible)
+                    % \item Defined simple new Adaptative Flex D tarif to minimize energy demand when extreme peaks ($-30$°C).
+                    % \item Could be possible to add more peak events with lower temperature with more adaptivity.
+                    
+                \end{itemize}
+
+                % \vspace{2mm}
+
+                % \textbf{Adaptative Flex D Tarif}
+
+                % \begin{align}
+                %     p_{\text{peak}}(T_{\text{out}}) &= p_{\min} + \alpha(T_{\text{out}}) \cdot (p_{\max} - p_{\min}) \\
+                %     \alpha(T_{\text{out}}) &= \min\left(1, \max\left(0, \frac{T_{\text{warm}} - T_{\text{out}}}{T_{\text{warm}} - T_{\text{cold}}}\right)\right)
+                % \end{align}
+                    
+                % \vspace{-2mm}
+                % \begin{center}
+                % \small
+                % \begin{tabular}{ll}
+                % $T_{\text{cold}} = -30°$C & $p_{\min} = 0.25$ \$/kWh \\
+                % $T_{\text{warm}} = -5°$C & $p_{\max} = 0.60$ \$/kWh
+                % \end{tabular}
+                % \end{center}
+
+                % \begin{table}[h]
+                %     \centering
+                %     \small
+                %     \begin{tabular}{lrrr}
+                %     \toprule
+                %     \textbf{Metric} & \textbf{Tarif D} & \textbf{Flex D} & \textbf{Adaptive} \\
+                %     \midrule
+                %     \textbf{Total Winter Cost (\$)} & 312,946 & 282,938 & \textbf{276,906} \\
+                %     Savings & --- & 9.6\% & \textbf{11.5\%} \\
+                %     \midrule
+                %     \textbf{Peak Event Energy (kWh)} & 756.92 & \textbf{391.08} & 476.82 \\
+                %     Reduction & --- & \textbf{48.3\%} & 37.0\% \\
+                %     \midrule
+                %     \textbf{Extreme Cold Energy (kWh)} & 82.73 & 81.91 & 83.26 \\
+                %     \quad ($T_{\text{out}} < -30°$C) & --- & $-1.0\%$ & $+0.6\%$ \\
+                %     \bottomrule
+                %     \end{tabular}
+                %     \caption{Winter performance: 96-building aggregate system}
+                %     \label{tab:results}
+                %     \end{table}
+
+                    \begin{table}[h]
+                        \centering
+                        \small
+                        \begin{tabular}{lrrr}
+                        \toprule
+                        \textbf{Strategy} & \textbf{Peak (kW)} & \textbf{PAR} & \textbf{P95 (kW)} \\
+                        \midrule
+                        Aligned Peak & 39.70 & 1.84 & 34.34 \\
+                        Staggered Peak (5 cohorts) & \textbf{32.04} & \textbf{1.49} & \textbf{30.08} \\
+                        \midrule
+                        \textbf{Reduction} & \textbf{19.3\%} & \textbf{19.0\%} & \textbf{12.4\%} \\
+                        \bottomrule
+                        \end{tabular}
+                        \caption{Staggered peak signals reduce rebound peaks}
+                        \label{tab:staggered}
+                    \end{table}
+
+            \end{tcolorbox}
+
+            \begin{tcolorbox}[posterbox]
+                {\SectionHeading{References}}
+                
+                \small{
+                [1] Matteo Muratori and Giorgio Rizzoni, Fellow, IEEE (2015), ``Residential Demand Response: Dynamic Energy Management and Time-Varying Electricity Pricing''. IEEE TRANSACTIONS ON POWER SYSTEMS.\par
+                [2] Costanza Saletti et al. (2021), ``A control-oriented scalable model for demand side management in district heating aggregated communities''. APPLIED THERMAL ENGINEERING.\par
+                [3] Hydro-Québec, Data Catalogue (2024), ``Electricity consumption of customers taking part in a local demand response program''. https://donnees.solutions.hydroquebec.com/.
+                }
+            \end{tcolorbox}
+
+            \vspace{1cm}
+
+            
+
+        \end{column}
+
+    \end{columns}
+
+    % --------------------------------------------------------
+    % BOTTOM LOGO STRIP (FIXED TO BOTTOM MARGIN)
+    % --------------------------------------------------------
+    \vfill
+    
+\end{frame}
+\end{document}

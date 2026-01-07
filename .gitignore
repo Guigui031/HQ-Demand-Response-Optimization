@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv
+env/
+venv/
+
+# pytest
+.pytest_cache/
+
+# IPython
+profile_default/
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
